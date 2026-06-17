@@ -97,9 +97,9 @@ export default function App() {
   // ── Submit ──
   async function handleSubmit(e) {
     e.preventDefault();
-    const pdbOk   = validatePDB(pdbText);
     const emailOk = validateEmail(email);
-    if (!pdbOk || !emailOk) return;
+    if (!emailOk) return;
+    setPdbError("");
 
     setLoading(true);
     setServerError("");
@@ -468,7 +468,7 @@ export default function App() {
           <div className="bg-white border border-gray-200 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-medium text-gray-700">
-                PDB Structure
+                PDB Structure <span className="text-gray-400 font-normal text-xs">(Optional)</span>
               </label>
               <label htmlFor="pdb-file" className="text-xs text-blue-600 cursor-pointer hover:underline">
                 Upload file
