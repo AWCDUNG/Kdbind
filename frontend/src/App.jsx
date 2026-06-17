@@ -468,7 +468,7 @@ export default function App() {
           <div className="bg-white border border-gray-200 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-medium text-gray-700">
-                PDB Structure <span className="text-red-400">*</span>
+                PDB Structure
               </label>
               <label htmlFor="pdb-file" className="text-xs text-blue-600 cursor-pointer hover:underline">
                 Upload file
