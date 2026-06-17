@@ -368,36 +368,25 @@ export default function App() {
             </div>
           </div>
 
-          {/* PDB */}
+          {/* FASTA */}
           <div className="bg-white border border-gray-200 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-medium text-gray-700">
-                PDB Structure <span className="text-red-400">*</span>
+                FASTA Sequence 
               </label>
-              <label htmlFor="pdb-file" className="text-xs text-blue-600 cursor-pointer hover:underline">
+              <label htmlFor="fasta-file" className="text-xs text-blue-600 cursor-pointer hover:underline">
                 Upload file
               </label>
-              <input type="file" id="pdb-file" accept=".pdb,.ent" className="hidden"
-                onChange={e => loadFile(e, v => { setPdbText(v); validatePDB(v); }, ["pdb","ent"], setPdbError)} />
+              <input type="file" id="fasta-file" accept=".fasta,.fa,.faa,.fna" className="hidden"
+                onChange={e => loadFile(e, setFastaText, ["fasta","fa","faa","fna"], null)} />
             </div>
             <textarea
-              value={pdbText}
-              onChange={e => { setPdbText(e.target.value); if (pdbError) validatePDB(e.target.value); }}
-              rows={7}
-              placeholder={"Paste PDB content here…\nATOM      1  N   MET A   1      11.899  37.648   9.083  1.00  0.00           N"}
-              className={`w-full text-xs font-mono border rounded-lg px-3 py-2 bg-gray-50 text-gray-800 resize-y outline-none transition-colors ${
-                pdbError ? "border-red-300 focus:border-red-400" : "border-gray-200 focus:border-blue-300"
-              }`}
+              value={fastaText}
+              onChange={e => setFastaText(e.target.value)}
+              rows={4}
+              placeholder={">protein_id\nMKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPSANTQLIEVELSRATR…"}
+              className="w-full text-xs font-mono border border-gray-200 rounded-lg px-3 py-2 bg-gray-50 text-gray-800 resize-y outline-none focus:border-blue-300 transition-colors"
             />
-            {pdbError && <p className="text-xs text-red-500 mt-1">{pdbError}</p>}
-            <div className="flex items-center gap-2 mt-3">
-              <label className="text-xs text-gray-500" htmlFor="chain-id">Chain ID</label>
-              <input id="chain-id" type="text" maxLength={1} value={chain}
-                onChange={e => setChain(e.target.value.toUpperCase())}
-                placeholder="A"
-                className="w-10 text-center font-mono text-sm border border-gray-200 rounded-lg py-1 bg-gray-50 outline-none focus:border-blue-300" />
-              <span className="text-xs text-gray-400">Leave empty for Chain A</span>
-            </div>
           </div>
 
           {/* SMILES Ligands (.txt) */}
@@ -475,25 +464,36 @@ export default function App() {
             )}
           </div>
 
-          {/* FASTA */}
+          {/* PDB */}
           <div className="bg-white border border-gray-200 rounded-xl p-4">
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-medium text-gray-700">
-                FASTA Sequence 
+                PDB Structure <span className="text-red-400">*</span>
               </label>
-              <label htmlFor="fasta-file" className="text-xs text-blue-600 cursor-pointer hover:underline">
+              <label htmlFor="pdb-file" className="text-xs text-blue-600 cursor-pointer hover:underline">
                 Upload file
               </label>
-              <input type="file" id="fasta-file" accept=".fasta,.fa,.faa,.fna" className="hidden"
-                onChange={e => loadFile(e, setFastaText, ["fasta","fa","faa","fna"], null)} />
+              <input type="file" id="pdb-file" accept=".pdb,.ent" className="hidden"
+                onChange={e => loadFile(e, v => { setPdbText(v); validatePDB(v); }, ["pdb","ent"], setPdbError)} />
             </div>
             <textarea
-              value={fastaText}
-              onChange={e => setFastaText(e.target.value)}
-              rows={4}
-              placeholder={">protein_id\nMKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQAPSANTQLIEVELSRATR…"}
-              className="w-full text-xs font-mono border border-gray-200 rounded-lg px-3 py-2 bg-gray-50 text-gray-800 resize-y outline-none focus:border-blue-300 transition-colors"
+              value={pdbText}
+              onChange={e => { setPdbText(e.target.value); if (pdbError) validatePDB(e.target.value); }}
+              rows={7}
+              placeholder={"Paste PDB content here…\nATOM      1  N   MET A   1      11.899  37.648   9.083  1.00  0.00           N"}
+              className={`w-full text-xs font-mono border rounded-lg px-3 py-2 bg-gray-50 text-gray-800 resize-y outline-none transition-colors ${
+                pdbError ? "border-red-300 focus:border-red-400" : "border-gray-200 focus:border-blue-300"
+              }`}
             />
+            {pdbError && <p className="text-xs text-red-500 mt-1">{pdbError}</p>}
+            <div className="flex items-center gap-2 mt-3">
+              <label className="text-xs text-gray-500" htmlFor="chain-id">Chain ID</label>
+              <input id="chain-id" type="text" maxLength={1} value={chain}
+                onChange={e => setChain(e.target.value.toUpperCase())}
+                placeholder="A"
+                className="w-10 text-center font-mono text-sm border border-gray-200 rounded-lg py-1 bg-gray-50 outline-none focus:border-blue-300" />
+              <span className="text-xs text-gray-400">Leave empty for Chain A</span>
+            </div>
           </div>
 
           {/* Email & Name */}
